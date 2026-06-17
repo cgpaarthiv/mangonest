@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Source+Sans+3:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 96%;
+    --foreground: 30 10% 15%;
+
+    --card: 40 30% 98%;
+    --card-foreground: 30 10% 15%;
+
+    --popover: 40 30% 98%;
+    --popover-foreground: 30 10% 15%;
+
+    --primary: 142 40% 24%;
+    --primary-foreground: 40 33% 96%;
+
+    --secondary: 38 70% 55%;
+    --secondary-foreground: 30 10% 15%;
+
+    --muted: 40 20% 90%;
+    --muted-foreground: 30 10% 40%;
+
+    --accent: 38 90% 50%;
+    --accent-foreground: 30 10% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 40 20% 85%;
+    --input: 40 20% 85%;
+    --ring: 142 40% 24%;
+
+    --radius: 0.75rem;
+
+    --earth: 25 30% 30%;
+    --earth-foreground: 40 33% 96%;
+    --cream: 40 40% 94%;
+    --gold: 42 85% 55%;
+    --leaf: 142 45% 30%;
+    --bark: 25 25% 22%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Source Sans 3', system-ui, sans-serif;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    background: linear-gradient(135deg, hsl(42 85% 55%), hsl(38 90% 50%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-gradient-hero {
+    background: linear-gradient(
+      180deg,
+      hsl(30 10% 15% / 0.7) 0%,
+      hsl(30 10% 15% / 0.4) 50%,
+      hsl(30 10% 15% / 0.8) 100%
+    );
+  }
+
+  .bg-gradient-earth {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--primary)) 0%,
+      hsl(var(--earth)) 100%
+    );
+  }
+
+  .shadow-warm {
+    box-shadow: 0 10px 40px -10px hsl(25 30% 30% / 0.2);
+  }
+
+  .shadow-gold {
+    box-shadow: 0 8px 30px -8px hsl(42 85% 55% / 0.3);
+  }
+}
